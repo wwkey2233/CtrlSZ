@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта курортов — Alegria Group</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  html, body { margin: 0; height: 100%; font-family: Helvetica, Arial, sans-serif; }
+  #map { height: 100%; }
+  .num-pin svg { display: block; filter: drop-shadow(0 1.5px 1.2px rgba(0,0,0,.35)); }
+  .legend {
+    background: rgba(255,255,255,.95);
+    border: 1px solid #d5d9de;
+    border-radius: 10px;
+    padding: 10px 14px;
+    max-height: 70vh;
+    overflow-y: auto;
+    line-height: 1.9;
+    font-size: 13px;
+    color: #3c4043;
+  }
+  .legend b {
+    display: inline-block; width: 21px; height: 21px; border-radius: 50%;
+    background: #1a1a1a; color: #fff; text-align: center; line-height: 21px;
+    margin-right: 8px; font-size: 11px;
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  // Курорты с юга на север. approx: true — точной точки нет, поставлен центр города.
+  var resorts = [
+    { n: 1,  name: "Sun Bay",                      lat: 37.9769182,  lng: -0.6802871 },
+    { n: 2,  name: "Alegria XXVI",                 lat: 37.9774993,  lng: -0.6891009 },
+    { n: 3,  name: "Alegria 24",                   lat: 37.98033673589158, lng: -0.68980775771309 },
+    { n: 4,  name: "Alegria 25",                   lat: 37.9805278,  lng: -0.6750000 },
+    { n: 5,  name: "Spa Valley II",                lat: 38.1253082,  lng: -1.3114261 },
+    { n: 6,  name: "Alegria Alicante Centro 2",    lat: 38.3453,     lng: -0.4815, approx: true },
+    { n: 7,  name: "Alegria Alicante IV Viravens", lat: 38.3539152,  lng: -0.4819012 },
+    { n: 8,  name: "Alegria Alicante III Jazmin",  lat: 38.3553696,  lng: -0.4828247 },
+    { n: 9,  name: "Alegria San Juan",             lat: 38.4027084,  lng: -0.4392979 },
+    { n: 10, name: "Alegría & Savo Benidorm",      lat: 38.5280807,  lng: -0.182062 },
+    { n: 11, name: "Puig Campana",                 lat: 38.5564444,  lng: -0.2039444 }
+  ];
+
+  var map = L.map("map");
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    subdomains: "abcd", maxZoom: 20
+  }).addTo(map);
+
+  function pinIcon(num) {
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="42" viewBox="-15 -42 30 42">' +
+      '<path d="M0 0 C -3 -10, -14 -12, -14 -26 A 14 14 0 1 1 14 -26 C 14 -12, 3 -10, 0 0 Z" fill="#1a1a1a"/>' +
+      '<text x="0" y="-21" font-size="14" font-weight="bold" text-anchor="middle" ' +
+      'fill="#ffffff" font-family="Helvetica, Arial, sans-serif">' + num + "</text></svg>";
+    return L.divIcon({
+      className: "num-pin", html: svg,
+      iconSize: [30, 42], iconAnchor: [15, 42], popupAnchor: [0, -40]
+    });
+  }
+
+  var group = [];
+  resorts.forEach(function (r) {
+    var m = L.marker([r.lat, r.lng], { icon: pinIcon(r.n), title: r.name }).addTo(map);
+    m.bindPopup(
+      "<b>" + r.n + ". " + r.name + "</b><br>" +
+      r.lat.toFixed(6) + ", " + r.lng.toFixed(6) +
+      (r.approx ? "<br><i>расположение примерное (центр Аликанте)</i>" : "")
+    );
+    group.push(m);
+  });
+  map.fitBounds(L.featureGroup(group).getBounds().pad(0.15));
+
+  var legend = L.control({ position: "bottomright" });
+  legend.onAdd = function () {
+    var div = L.DomUtil.create("div", "legend");
+    div.innerHTML = resorts.map(function (r) {
+      return "<div><b>" + r.n + "</b>" + r.name + "</div>";
+    }).join("");
+    return div;
+  };
+  legend.addTo(map);
+</script>
+</body>
+</html>
