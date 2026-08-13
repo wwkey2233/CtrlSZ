@@ -15,12 +15,12 @@
 | 3 | Alegria 24 | 37.9803367 | -0.6898078 |
 | 4 | Alegria 25 | 37.9805278 | -0.6750000 |
 | 5 | Spa Valley II | 38.1253082 | -1.3114261 |
-| 6 | Alegria Alicante Centro 2 | 38.3453 | -0.4815 (примерно, центр Аликанте) |
-| 7 | Alegria Alicante IV Viravens | 38.3539152 | -0.4819012 |
-| 8 | Alegria Alicante III Jazmin | 38.3553696 | -0.4828247 |
+| 6 | Alegria Alicante IV Viravens | 38.3539152 | -0.4819012 |
+| 7 | Alegria Alicante III Jazmin | 38.3553696 | -0.4828247 |
+| 8 | Alegria Alicante Centro 2 | 38.3453 | -0.4815 (примерно, центр Аликанте) |
 | 9 | Alegria San Juan (Алегрия Сан Хуан) | 38.4027084 | -0.4392979 |
-| 10 | Alegría & Savo Benidorm | 38.5280807 | -0.1820620 |
-| 11 | Puig Campana | 38.5564444 | -0.2039444 |
+| 10 | Puig Campana | 38.5564444 | -0.2039444 |
+| 11 | Alegría & Savo Benidorm | 38.5280807 | -0.1820620 |
 
 Примечания:
 
